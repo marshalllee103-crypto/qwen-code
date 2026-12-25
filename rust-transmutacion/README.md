@@ -15,3 +15,5 @@ Siguientes módulos: config, sesiones, herramientas, MCP, permisos y TUI con pru
 Regla: solo Rust por defecto (ver QWEN.md). Módulo config: settings.json esencial (model.name, ui.theme, general.approvalMode), fusión usuario<workspace<env, --config imprime la efectiva.
 
 Módulo sesiones: JSONL en .qwen/sessions/<id>.jsonl, --sessions lista, --resume <id> reanuda; contexto con regla solo Rust.
+
+Módulo herramientas: read_file/list_dir/write_file/edit_file/grep/run_shell confinados al workspace, --tool read|ls|grep|shell.
