@@ -1,13 +1,14 @@
+mod config;
 use std::env;
 use std::io::{Read, Write};
 use std::net::TcpStream;
-const MODEL: &str = "qwen2.5-coder:7b";
 fn esc(s: &str) -> String { s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n") }
 fn main() {
  let args: Vec<String> = env::args().skip(1).collect();
- if args.is_empty() || args[0] == "--help" { println!("qwen-code-rust: uso: qwen-code-rust <prompt> (modelo local {})", MODEL); return; }
+ if args.is_empty() || args[0] == "--help" { println!("qwen-code-rust: uso: qwen-code-rust <prompt> (modelo local {})", config::DEFAULT_MODEL); return; }
+if args[0] == "--config" { println!("{}", config::Settings::load().to_json()); return; }
  if args[0] == "--version" { println!("qwen-code-rust {}", env!("CARGO_PKG_VERSION")); return; }
- let body = format!("{{\"model\":\"{}\",\"prompt\":\"{}\",\"stream\":false}}", MODEL, esc(&args.join(" ")));
+ let body = format!("{{\"model\":\"{}\",\"prompt\":\"{}\",\"stream\":false}}", config::Settings::load().effective_model(), esc(&args.join(" ")));
  let mut st = TcpStream::connect("127.0.0.1:11434").expect("Ollama no responde en 127.0.0.1:11434");
  let req = format!("POST /api/generate HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body);
  st.write_all(req.as_bytes()).unwrap();

@@ -11,3 +11,5 @@ cargo run --manifest-path rust-transmutacion/Cargo.toml -- Explica-este-reposito
 Alcance: primera piedra funcional, no el puerto completo del monorepo TypeScript.
 CLI en src/main.rs sin dependencias; cliente Ollama /api/generate.
 Siguientes módulos: config, sesiones, herramientas, MCP, permisos y TUI con pruebas de paridad.
+
+Regla: solo Rust por defecto (ver QWEN.md). Módulo config: settings.json esencial (model.name, ui.theme, general.approvalMode), fusión usuario<workspace<env, --config imprime la efectiva.
