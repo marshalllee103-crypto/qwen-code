@@ -1,4 +1,5 @@
 mod config;
+mod session;
 use std::env;
 use std::io::{Read, Write};
 use std::net::TcpStream;
@@ -7,6 +8,7 @@ fn main() {
  let args: Vec<String> = env::args().skip(1).collect();
  if args.is_empty() || args[0] == "--help" { println!("qwen-code-rust: uso: qwen-code-rust <prompt> (modelo local {})", config::DEFAULT_MODEL); return; }
 if args[0] == "--config" { println!("{}", config::Settings::load().to_json()); return; }
+if args[0] == "--sessions" { for id in session::list_sessions() { println!("{}", id); } return; } if args[0] == "--resume" { match session::Session::load(args.get(1).map(|s| s.as_str()).unwrap_or("")) { Ok(s) => { for m in s.messages { println!("{}: {}", m.role, m.content); } } Err(e) => eprintln!("{}", e) } return; }
  if args[0] == "--version" { println!("qwen-code-rust {}", env!("CARGO_PKG_VERSION")); return; }
  let body = format!("{{\"model\":\"{}\",\"prompt\":\"{}\",\"stream\":false}}", config::Settings::load().effective_model(), esc(&args.join(" ")));
  let mut st = TcpStream::connect("127.0.0.1:11434").expect("Ollama no responde en 127.0.0.1:11434");

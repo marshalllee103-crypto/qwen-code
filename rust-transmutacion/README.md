@@ -13,3 +13,5 @@ CLI en src/main.rs sin dependencias; cliente Ollama /api/generate.
 Siguientes módulos: config, sesiones, herramientas, MCP, permisos y TUI con pruebas de paridad.
 
 Regla: solo Rust por defecto (ver QWEN.md). Módulo config: settings.json esencial (model.name, ui.theme, general.approvalMode), fusión usuario<workspace<env, --config imprime la efectiva.
+
+Módulo sesiones: JSONL en .qwen/sessions/<id>.jsonl, --sessions lista, --resume <id> reanuda; contexto con regla solo Rust.
