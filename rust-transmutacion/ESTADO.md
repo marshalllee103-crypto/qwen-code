@@ -8,7 +8,7 @@
 
 ## Falta exacto para 10/10 paridad completa
 1. ~~Paridad settings completa~~ hecho: secciones, deep-merge, get_path, validación
-2. Tool-calling nativo estructurado en todos los proveedores (hoy textual+Ollama)
+2. ~~Tool-calling nativo~~ hecho: OpenAI, Anthropic tool_use, Gemini functionCall, Ollama
 3. Auth interactiva OAuth/cuenta Qwen y proveedores Anthropic/Gemini nativos
 4. TUI completa (editor, diffs, temas, atajos) y desktop nativo empaquetado
 5. IDE: extensiones VS Code/Zed/JetBrains completas sobre ACP
