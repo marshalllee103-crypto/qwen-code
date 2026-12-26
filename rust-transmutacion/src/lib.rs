@@ -1,5 +1,6 @@
 //! SDK esencial de Qwen Code en Rust: solo Rust por defecto, pesos intactos.
 pub mod agent;
+pub mod acp;
 pub mod config;
 pub mod extensions;
 pub mod mcp;

@@ -6,6 +6,7 @@ mod permissions;
 mod tui;
 mod web;
 mod agent;
+mod acp;
 mod provider;
 mod memory;
 mod extensions;
@@ -26,6 +27,7 @@ if args[0] == "--worktree" { let r = match args.get(1).map(|s| s.as_str()) { Som
 if args[0] == "--skills" { for s in extensions::list_skills() { println!("{}: {}", s.name, s.description); } return; } if args[0] == "--subagent" { if let Err(e) = extensions::subagent(&args[1..].join(" ")) { eprintln!("{}", e); } return; }
 if args[0] == "--memory" { if args.len() > 1 { let _ = memory::remember(&args[1..].join(" ")); } println!("{}", memory::load()); return; }
 if args[0] == "--provider" { println!("{}", provider::Provider::load().redacted_json()); return; }
+if args[0] == "--acp" { acp::serve(); return; }
 if args[0] == "--agent" { if let Err(e) = agent::run(&args[1..].join(" ")) { eprintln!("{}", e); } return; }
 if args[0] == "--serve" { let port = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(4170); if let Err(e) = web::serve(port) { eprintln!("{}", e); } return; }
 if args[0] == "--tui" { tui::run(); return; }
