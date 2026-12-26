@@ -1,0 +1,6 @@
+<idea-plugin>
+  <id>qwen.code.rust</id>
+  <name>Qwen Code Rust</name>
+  <vendor>marshalllee103-crypto</vendor>
+  <description>Agente ACP qwen-code-rust --acp, Rust y C++</description>
+</idea-plugin>

@@ -1,0 +1,9 @@
+{
+  "name": "qwen-code-rust",
+  "displayName": "Qwen Code Rust",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.90.0" },
+  "activationEvents": ["onCommand:qwenCodeRust.open"],
+  "main": "./extension.js",
+  "contributes": { "commands": [{ "command": "qwenCodeRust.open", "title": "Qwen Code Rust: abrir agente ACP" }] }
+}
