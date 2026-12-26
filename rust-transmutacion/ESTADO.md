@@ -16,6 +16,8 @@
 7. ~~Sandbox namespaces y red~~ hecho: unshare -rn sin red, fallback
 8. ~~Subagentes paralelos, Teams/Arena, workflows~~ hecho
 9. ~~Memoria automática, compresión y branching~~ hecho
-10. Pruebas de paridad automatizadas contra TS y benchmark/fusión final
+10. ~~Pruebas de paridad automatizadas~~ hecho: paridad.sh + PARIDAD.txt. SIN benchmark, SIN fusión, SIN competencia por orden de Franco.
 
 Reglas: Rust y C++ por defecto, pesos intactos, benchmark tras completo en servidores 16 GB.
+
+Relación de paridad: comandos esenciales TS y Rust responden; salvedades: no paridad byte a byte, E2E team vacía una corrida, desktop/TUI esenciales no nativos completos.
