@@ -25,3 +25,5 @@ Módulo permisos: modos default/plan/auto-edit/yolo/auto, reglas duras permissio
 Módulo TUI: --tui, render ANSI, /help /config /sessions /quit. Ver ESTADO.md.
 
 Módulo agente: --agent <prompt>, streaming /api/chat, tool-calling con permisos, máx 5 turnos.
+
+Módulo proveedor: OpenAI-compatible por OPENAI_BASE_URL/OPENAI_MODEL/OPENAI_API_KEY (solo entorno, redactado), Ollama local por defecto, --provider. HTTPS remoto requiere TLS (interfaz pendiente).
