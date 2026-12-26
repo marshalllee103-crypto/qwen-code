@@ -23,6 +23,7 @@ fn main() {
  let args: Vec<String> = env::args().skip(1).collect();
  if args.is_empty() || args[0] == "--help" { println!("qwen-code-rust: uso: qwen-code-rust <prompt> (modelo local {})", config::DEFAULT_MODEL); return; }
 if args[0] == "--config" { println!("{}", config::Settings::load().to_json()); return; }
+if args[0] == "--branch" { match session::branch_session(args.get(1).map(|s| s.as_str()).unwrap_or(""), args.get(2).map(|s| s.as_str()).unwrap_or("")) { Ok(id) => println!("{}", id), Err(e) => eprintln!("{}", e) } return; }
 if args[0] == "--sessions" { for id in session::list_sessions() { println!("{}", id); } return; } if args[0] == "--resume" { match session::Session::load(args.get(1).map(|s| s.as_str()).unwrap_or("")) { Ok(s) => { for m in s.messages { println!("{}: {}", m.role, m.content); } } Err(e) => eprintln!("{}", e) } return; }
 if args[0] == "--tool" { let root = std::path::Path::new("."); let r = match args.get(1).map(|s| s.as_str()) { Some("read") => tools::read_file(root, args.get(2).map(|s| s.as_str()).unwrap_or(".")), Some("ls") => tools::list_dir(root, args.get(2).map(|s| s.as_str()).unwrap_or(".")).map(|v| v.join("
 ")), Some("grep") => tools::grep(root, ".", args.get(2).map(|s| s.as_str()).unwrap_or("")).map(|v| v.join("

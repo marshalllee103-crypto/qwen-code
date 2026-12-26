@@ -15,7 +15,7 @@
 6. ~~MCP HTTP/SSE, OAuth, prompts/resources~~ hecho
 7. ~~Sandbox namespaces y red~~ hecho: unshare -rn sin red, fallback
 8. ~~Subagentes paralelos, Teams/Arena, workflows~~ hecho
-9. Memoria automática, compresión de contexto y sesiones con branching
+9. ~~Memoria automática, compresión y branching~~ hecho
 10. Pruebas de paridad automatizadas contra TS y benchmark/fusión final
 
 Reglas: Rust y C++ por defecto, pesos intactos, benchmark tras completo en servidores 16 GB.
