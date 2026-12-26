@@ -5,3 +5,5 @@ Falta para puerto completo esencial: bucle de agente con tool-calling y streamin
 Benchmark/fusión: después de completo, cada quien en su servidor 16 GB.
 
 E2E bucle autónomo verificada: instrucción -> read_file (permisos) -> resultado -> respuesta ZORRO_RUST_42. Fallo inicial: tool-call textual no parseada por espacios en JSON; corregido.
+
+E2E escritura/shell multiturno verificada: write_file con aprobación -> run_shell cat con aprobación -> LOBO_RUST_7. Fallo previo: dos tool-calls textuales; corregido text_tool_calls.
