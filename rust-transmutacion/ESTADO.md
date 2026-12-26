@@ -23,3 +23,5 @@ Proveedor OpenAI-compatible integrado al bucle E2E local -> ZORRO_RUST_42; setti
 IDE ACP E2E -> ACP_RUST_OK. TLS: interfaz TlsTransport documentada, sin enviar secretos sin TLS. Desktop/paridad completa faltantes.
 
 TLS real rustls 0.21 (Apache-2.0/ISC/MIT) + webpki-roots (MPL-2.0) E2E https://example.com. Desktop/paridad faltantes.
+
+Proveedor HTTPS conectado al bucle vía rustls; E2E https sin clave (example.com, sin SSE) + regresión local PROV_OK. Desktop/paridad faltantes.
