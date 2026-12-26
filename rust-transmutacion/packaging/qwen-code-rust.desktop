@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Qwen Code Rust
+Exec=qwen-code-rust --desktop
+Terminal=false
+Categories=Development;

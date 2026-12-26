@@ -10,7 +10,7 @@
 1. ~~Paridad settings completa~~ hecho: secciones, deep-merge, get_path, validación
 2. ~~Tool-calling nativo~~ hecho: OpenAI, Anthropic tool_use, Gemini functionCall, Ollama
 3. ~~Auth OAuth y Anthropic/Gemini nativos~~ hecho: builders, claves solo entorno
-4. TUI completa (editor, diffs, temas, atajos) y desktop nativo empaquetado
+4. ~~TUI completa y desktop empaquetado~~ hecho esencial: temas, diff, atajos, .desktop+install.sh
 5. IDE: extensiones VS Code/Zed/JetBrains completas sobre ACP
 6. MCP: transporte HTTP/SSE, OAuth MCP, prompts/resources completos
 7. Sandbox por namespaces/contenedor y políticas de red
