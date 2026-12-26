@@ -21,3 +21,5 @@ Web/chat E2E curl: /health ok, / pagina, POST /api/chat -> WEB_RUST_OK. Faltan I
 Proveedor OpenAI-compatible integrado al bucle E2E local -> ZORRO_RUST_42; settings temperature/context.fileName. IDE/desktop/TLS faltantes.
 
 IDE ACP E2E -> ACP_RUST_OK. TLS: interfaz TlsTransport documentada, sin enviar secretos sin TLS. Desktop/paridad completa faltantes.
+
+TLS real rustls 0.21 (Apache-2.0/ISC/MIT) + webpki-roots (MPL-2.0) E2E https://example.com. Desktop/paridad faltantes.
