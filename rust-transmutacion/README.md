@@ -17,3 +17,5 @@ Regla: solo Rust por defecto (ver QWEN.md). Módulo config: settings.json esenci
 Módulo sesiones: JSONL en .qwen/sessions/<id>.jsonl, --sessions lista, --resume <id> reanuda; contexto con regla solo Rust.
 
 Módulo herramientas: read_file/list_dir/write_file/edit_file/grep/run_shell confinados al workspace, --tool read|ls|grep|shell.
+
+Módulo MCP: servidor JSON-RPC stdio (--mcp-serve) initialize/tools-list/tools-call y cliente call_server.
