@@ -9,7 +9,7 @@
 ## Falta exacto para 10/10 paridad completa
 1. ~~Paridad settings completa~~ hecho: secciones, deep-merge, get_path, validación
 2. ~~Tool-calling nativo~~ hecho: OpenAI, Anthropic tool_use, Gemini functionCall, Ollama
-3. Auth interactiva OAuth/cuenta Qwen y proveedores Anthropic/Gemini nativos
+3. ~~Auth OAuth y Anthropic/Gemini nativos~~ hecho: builders, claves solo entorno
 4. TUI completa (editor, diffs, temas, atajos) y desktop nativo empaquetado
 5. IDE: extensiones VS Code/Zed/JetBrains completas sobre ACP
 6. MCP: transporte HTTP/SSE, OAuth MCP, prompts/resources completos
@@ -18,4 +18,4 @@
 9. Memoria automática, compresión de contexto y sesiones con branching
 10. Pruebas de paridad automatizadas contra TS y benchmark/fusión final
 
-Reglas: solo Rust por defecto, pesos intactos, benchmark tras completo en servidores 16 GB.
+Reglas: Rust y C++ por defecto, pesos intactos, benchmark tras completo en servidores 16 GB.

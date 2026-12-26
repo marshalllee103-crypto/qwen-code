@@ -7,6 +7,7 @@ mod permissions;
 mod tui;
 mod web;
 mod agent;
+mod auth;
 mod acp;
 mod provider;
 mod memory;
@@ -31,6 +32,7 @@ if args[0] == "--skills" { for s in extensions::list_skills() { println!("{}: {}
 if args[0] == "--memory" { if args.len() > 1 { let _ = memory::remember(&args[1..].join(" ")); } println!("{}", memory::load()); return; }
 if args[0] == "--provider" { println!("{}", provider::Provider::load().redacted_json()); return; }
 if args[0] == "--acp" { acp::serve(); return; }
+if args[0] == "--auth-url" { println!("{}", auth::oauth_authorize_url(&std::env::var("QWEN_CLIENT_ID").unwrap_or_default(), "http://127.0.0.1:4170/callback", "rust")); return; }
 if args[0] == "--agent" { if let Err(e) = agent::run(&args[1..].join(" ")) { eprintln!("{}", e); } return; }
 if args[0] == "--desktop" { let port = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(4170); if let Err(e) = desktop::run(port) { eprintln!("{}", e); } return; }
 if args[0] == "--serve" { let port = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(4170); if let Err(e) = web::serve(port) { eprintln!("{}", e); } return; }

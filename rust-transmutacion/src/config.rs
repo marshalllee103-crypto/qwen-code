@@ -16,7 +16,7 @@ impl Parser {
  fn arr(&mut self) -> Result<Value, String> { self.i += 1; let mut a = Vec::new(); if self.peek()? == ']' { self.i += 1; return Ok(Value::Arr(a)); } loop { a.push(self.value()?); match self.peek()? { ',' => { self.i += 1; } ']' => { self.i += 1; return Ok(Value::Arr(a)); } _ => return Err("JSON: se esperaba , o ]".into()) } } }
 }
 pub const DEFAULT_MODEL: &str = "qwen2.5-coder:7b";
-pub const DEFAULT_LANGUAGE: &str = "rust"; // Regla de Franco: solo Rust por mientras.
+pub const DEFAULT_LANGUAGE: &str = "rust-cpp"; // Regla de Franco: Rust y C++ por mientras.
 #[derive(Debug, Clone, PartialEq)] pub struct Settings { pub model: Option<String>, pub theme: Option<String>, pub approval_mode: Option<String>, pub max_session_turns: Option<i64>, pub temperature: Option<f64>, pub context_file: Option<String> }
 impl Default for Settings { fn default() -> Self { Settings { model: None, theme: None, approval_mode: None, max_session_turns: None, temperature: None, context_file: None } } }
 impl Settings {
@@ -34,7 +34,7 @@ pub fn settings_paths() -> Vec<PathBuf> { let mut v = Vec::new(); if let Ok(h) =
  use super::*;
  #[test] fn parsea_settings_esencial() { let v = Parser::parse("{\"model\":{\"name\":\"qwen2.5-coder:7b\",\"maxSessionTurns\":50},\"ui\":{\"theme\":\"dark\"},\"general\":{\"approvalMode\":\"default\"}}").unwrap(); let s = Settings::from_value(&v); assert_eq!(s.effective_model(), "qwen2.5-coder:7b"); assert_eq!(s.theme.as_deref(), Some("dark")); assert_eq!(s.max_session_turns, Some(50)); }
  #[test] fn workspace_gana_a_usuario_y_env_gana_a_todo() { let mut s = Settings::from_value(&Parser::parse("{\"model\":{\"name\":\"a\"}}").unwrap()); s.merge(Settings::from_value(&Parser::parse("{\"model\":{\"name\":\"b\"}}").unwrap())); assert_eq!(s.effective_model(), "b"); s.apply_env(|k| if k == "OPENAI_MODEL" { Some("c".into()) } else { None }); assert_eq!(s.effective_model(), "c"); }
- #[test] fn por_defecto_solo_rust() { let s = Settings::default(); assert_eq!(s.language(), "rust"); assert!(s.to_json().contains("\"language\":\"rust\"")); }
+ #[test] fn por_defecto_solo_rust() { let s = Settings::default(); assert_eq!(s.language(), "rust-cpp"); assert!(s.to_json().contains("\"language\":\"rust-cpp\"")); }
  #[test] fn json_invalido_es_error() { assert!(Parser::parse("{no").is_err()); }
 }
 pub const SECTIONS: &[&str] = &["model", "ui", "general", "context", "permissions", "mcpServers", "hooks", "tools", "sandbox", "memory", "auth", "telemetry", "experimental"];

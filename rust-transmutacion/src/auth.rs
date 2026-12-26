@@ -1,0 +1,8 @@
+use crate::session::esc;
+pub fn oauth_authorize_url(client_id: &str, redirect_uri: &str, state: &str) -> String { format!("https://chat.qwen.ai/oauth/authorize?response_type=code&client_id={}&redirect_uri={}&state={}&scope=openid%20profile", client_id, redirect_uri, state) }
+pub fn oauth_token_body(client_id: &str, code: &str, redirect_uri: &str) -> String { format!("grant_type=authorization_code&client_id={}&code={}&redirect_uri={}", client_id, code, redirect_uri) }
+pub fn anthropic_body(model: &str, prompt: &str) -> String { format!("{{\"model\":\"{}\",\"max_tokens\":4096,\"system\":\"Programa en Rust y C++.\",\"messages\":[{{\"role\":\"user\",\"content\":\"{}\"}}]}}", esc(model), esc(prompt)) }
+pub fn anthropic_headers() -> Vec<String> { let key = std::env::var("ANTHROPIC_API_KEY").unwrap_or_default(); vec![format!("x-api-key: {}", key), "anthropic-version: 2023-06-01".into()] }
+pub fn gemini_body(prompt: &str) -> String { format!("{{\"contents\":[{{\"parts\":[{{\"text\":\"Programa en Rust y C++. {}\"}}]}}]}}", esc(prompt)) }
+pub fn gemini_url(model: &str) -> String { let key = std::env::var("GEMINI_API_KEY").unwrap_or_default(); format!("https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent?key={}", model, if key.is_empty() { "" } else { "***" }) }
+#[cfg(test)] mod tests { use super::*; #[test] fn oauth_y_proveedores() { assert!(oauth_authorize_url("cid", "http://127.0.0.1/cb", "s").contains("response_type=code")); assert!(anthropic_body("claude", "hola").contains("max_tokens")); assert!(gemini_body("hola").contains("contents")); assert!(!gemini_url("gemini").contains("key=sk")); } }
