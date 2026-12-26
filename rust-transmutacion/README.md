@@ -19,3 +19,5 @@ Módulo sesiones: JSONL en .qwen/sessions/<id>.jsonl, --sessions lista, --resume
 Módulo herramientas: read_file/list_dir/write_file/edit_file/grep/run_shell confinados al workspace, --tool read|ls|grep|shell.
 
 Módulo MCP: servidor JSON-RPC stdio (--mcp-serve) initialize/tools-list/tools-call y cliente call_server.
+
+Módulo permisos: modos default/plan/auto-edit/yolo/auto, reglas duras permissions.allow/ask/deny, --permission <tool> <detalle>.
