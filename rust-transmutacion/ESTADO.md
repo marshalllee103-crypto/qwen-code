@@ -9,3 +9,5 @@ E2E bucle autónomo verificada: instrucción -> read_file (permisos) -> resultad
 E2E escritura/shell multiturno verificada: write_file con aprobación -> run_shell cat con aprobación -> LOBO_RUST_7. Fallo previo: dos tool-calls textuales; corregido text_tool_calls.
 
 Persistencia/memoria E2E: dos invocaciones misma sesión + memoria .qwen/memory.md -> PUMA_RUST_3, TIGRE_RUST_9.
+
+Skills/hooks/subagentes E2E: --skills lista, --subagent read_file -> ZORRO_RUST_42, hook pre-read_file.
