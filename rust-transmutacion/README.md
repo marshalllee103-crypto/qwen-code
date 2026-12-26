@@ -23,3 +23,5 @@ Módulo MCP: servidor JSON-RPC stdio (--mcp-serve) initialize/tools-list/tools-c
 Módulo permisos: modos default/plan/auto-edit/yolo/auto, reglas duras permissions.allow/ask/deny, --permission <tool> <detalle>.
 
 Módulo TUI: --tui, render ANSI, /help /config /sessions /quit. Ver ESTADO.md.
+
+Módulo agente: --agent <prompt>, streaming /api/chat, tool-calling con permisos, máx 5 turnos.

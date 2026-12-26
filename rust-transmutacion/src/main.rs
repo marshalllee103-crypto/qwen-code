@@ -4,6 +4,7 @@ mod tools;
 mod mcp;
 mod permissions;
 mod tui;
+mod agent;
 use std::env;
 use std::io::{Read, Write};
 use std::net::TcpStream;
@@ -16,6 +17,7 @@ if args[0] == "--sessions" { for id in session::list_sessions() { println!("{}",
 if args[0] == "--tool" { let root = std::path::Path::new("."); let r = match args.get(1).map(|s| s.as_str()) { Some("read") => tools::read_file(root, args.get(2).map(|s| s.as_str()).unwrap_or(".")), Some("ls") => tools::list_dir(root, args.get(2).map(|s| s.as_str()).unwrap_or(".")).map(|v| v.join("
 ")), Some("grep") => tools::grep(root, ".", args.get(2).map(|s| s.as_str()).unwrap_or("")).map(|v| v.join("
 ")), Some("shell") => tools::run_shell(root, &args[2..].join(" ")), _ => Err("uso: --tool read|ls|grep|shell ...".into()) }; match r { Ok(s) => println!("{}", s), Err(e) => eprintln!("{}", e) } return; }
+if args[0] == "--agent" { if let Err(e) = agent::run(&args[1..].join(" ")) { eprintln!("{}", e); } return; }
 if args[0] == "--tui" { tui::run(); return; }
 if args[0] == "--permission" { let mode = permissions::Mode::parse(&std::env::var("QWEN_APPROVAL_MODE").unwrap_or_else(|_| config::Settings::load().approval_mode.unwrap_or_default())); println!("{:?}", permissions::check(&mode, &permissions::load_rules(), args.get(1).map(|s| s.as_str()).unwrap_or(""), &args[2..].join(" "))); return; }
 if args[0] == "--mcp-serve" { mcp::serve(); return; }
