@@ -14,7 +14,7 @@
 5. ~~Extensiones IDE sobre ACP~~ hecho: VS Code, Zed, JetBrains
 6. ~~MCP HTTP/SSE, OAuth, prompts/resources~~ hecho
 7. ~~Sandbox namespaces y red~~ hecho: unshare -rn sin red, fallback
-8. Subagentes paralelos, Agent Teams/Arena, workflows dinámicos
+8. ~~Subagentes paralelos, Teams/Arena, workflows~~ hecho
 9. Memoria automática, compresión de contexto y sesiones con branching
 10. Pruebas de paridad automatizadas contra TS y benchmark/fusión final
 

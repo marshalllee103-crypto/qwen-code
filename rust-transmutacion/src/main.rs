@@ -14,6 +14,7 @@ mod memory;
 mod extensions;
 mod sandbox;
 mod tls;
+mod team;
 use std::env;
 use std::io::{Read, Write};
 use std::net::TcpStream;
@@ -26,6 +27,7 @@ if args[0] == "--sessions" { for id in session::list_sessions() { println!("{}",
 if args[0] == "--tool" { let root = std::path::Path::new("."); let r = match args.get(1).map(|s| s.as_str()) { Some("read") => tools::read_file(root, args.get(2).map(|s| s.as_str()).unwrap_or(".")), Some("ls") => tools::list_dir(root, args.get(2).map(|s| s.as_str()).unwrap_or(".")).map(|v| v.join("
 ")), Some("grep") => tools::grep(root, ".", args.get(2).map(|s| s.as_str()).unwrap_or("")).map(|v| v.join("
 ")), Some("shell") => tools::run_shell(root, &args[2..].join(" ")), _ => Err("uso: --tool read|ls|grep|shell ...".into()) }; match r { Ok(s) => println!("{}", s), Err(e) => eprintln!("{}", e) } return; }
+if args[0] == "--team" { for (i, r) in team::parallel(args[1..].join(" ").split('|').map(|s| s.trim().to_string()).collect()).iter().enumerate() { println!("[{}] {}", i + 1, r); } return; } if args[0] == "--workflow" { for r in team::workflow(args[1..].join(" ").split('|').map(|s| s.trim().to_string()).collect()) { println!("{}", r); } return; } if args[0] == "--arena" { for r in team::arena(&args[1..].join(" "), 2) { println!("{}", r); } return; }
 if args[0] == "--tls-test" { match tls::get_https(args.get(1).map(|s| s.as_str()).unwrap_or("")) { Ok(s) => println!("{}", s.chars().take(500).collect::<String>()), Err(e) => eprintln!("{}", e) } return; }
 if args[0] == "--sandbox-ns" { match sandbox::sandbox_ns(&args[1..].join(" "), 30) { Ok(s) => println!("{}", s), Err(e) => eprintln!("{}", e) } return; }
 if args[0] == "--worktree" { let r = match args.get(1).map(|s| s.as_str()) { Some("add") => sandbox::worktree_add(args.get(2).map(|s| s.as_str()).unwrap_or("")), Some("remove") => sandbox::worktree_remove(args.get(2).map(|s| s.as_str()).unwrap_or("")), _ => sandbox::worktree_list() }; match r { Ok(s) => println!("{}", s), Err(e) => eprintln!("{}", e) } return; } if args[0] == "--sandbox" { match sandbox::sandbox_run(&args[1..].join(" "), 30) { Ok(s) => println!("{}", s), Err(e) => eprintln!("{}", e) } return; }

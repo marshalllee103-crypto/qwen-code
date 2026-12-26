@@ -11,6 +11,7 @@ pub mod permissions;
 pub mod provider;
 pub mod sandbox;
 pub mod tls;
+pub mod team;
 pub mod session;
 pub mod tools;
 pub mod tui;

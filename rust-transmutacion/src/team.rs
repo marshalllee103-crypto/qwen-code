@@ -1,0 +1,4 @@
+pub fn parallel(prompts: Vec<String>) -> Vec<String> { let handles: Vec<_> = prompts.into_iter().map(|p| std::thread::spawn(move || crate::web::ollama(&p).unwrap_or_else(|e| e))).collect(); handles.into_iter().map(|h| h.join().unwrap_or_else(|_| "error de hilo".into())).collect() }
+pub fn workflow(steps: Vec<String>) -> Vec<String> { let mut out = Vec::new(); let mut context = String::new(); for step in steps { let prompt = format!("{}\nContexto previo: {}", step, context); let r = crate::web::ollama(&prompt).unwrap_or_else(|e| e); context = r.clone(); out.push(r); } out }
+pub fn arena(prompt: &str, variants: usize) -> Vec<String> { parallel((0..variants).map(|i| format!("Variante {}: {}", i + 1, prompt)).collect()) }
+#[cfg(test)] mod tests { #[test] fn arena_vacio() { assert!(super::arena("x", 0).is_empty()); } }
