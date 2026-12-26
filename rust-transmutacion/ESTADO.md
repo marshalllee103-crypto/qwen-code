@@ -3,3 +3,5 @@
 Hecho: CLI+Ollama, config, sesiones, herramientas, MCP, permisos, TUI.
 Falta para puerto completo esencial: bucle de agente con tool-calling y streaming, proveedores/auth (OpenAI/Anthropic/Gemini/Qwen), subagentes/skills/hooks, memoria, sandbox/worktrees, SDK, IDE/desktop/web/chat, paridad de settings completa y pruebas de paridad contra TS.
 Benchmark/fusión: después de completo, cada quien en su servidor 16 GB.
+
+E2E bucle autónomo verificada: instrucción -> read_file (permisos) -> resultado -> respuesta ZORRO_RUST_42. Fallo inicial: tool-call textual no parseada por espacios en JSON; corregido.
