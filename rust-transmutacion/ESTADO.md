@@ -7,7 +7,7 @@
 - Sandbox/worktrees, proveedor OpenAI-compatible http+https rustls, Ollama local
 
 ## Falta exacto para 10/10 paridad completa
-1. Paridad settings completa (todas las claves del esquema TS y validación)
+1. ~~Paridad settings completa~~ hecho: secciones, deep-merge, get_path, validación
 2. Tool-calling nativo estructurado en todos los proveedores (hoy textual+Ollama)
 3. Auth interactiva OAuth/cuenta Qwen y proveedores Anthropic/Gemini nativos
 4. TUI completa (editor, diffs, temas, atajos) y desktop nativo empaquetado
