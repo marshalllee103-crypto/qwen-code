@@ -21,3 +21,5 @@ Módulo herramientas: read_file/list_dir/write_file/edit_file/grep/run_shell con
 Módulo MCP: servidor JSON-RPC stdio (--mcp-serve) initialize/tools-list/tools-call y cliente call_server.
 
 Módulo permisos: modos default/plan/auto-edit/yolo/auto, reglas duras permissions.allow/ask/deny, --permission <tool> <detalle>.
+
+Módulo TUI: --tui, render ANSI, /help /config /sessions /quit. Ver ESTADO.md.
