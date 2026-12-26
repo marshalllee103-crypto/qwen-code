@@ -1,27 +1,21 @@
-# Estado del puerto esencial
+# Estado y auditoría de paridad
 
-Hecho: CLI+Ollama, config, sesiones, herramientas, MCP, permisos, TUI.
-Falta para puerto completo esencial: bucle de agente con tool-calling y streaming, proveedores/auth (OpenAI/Anthropic/Gemini/Qwen), subagentes/skills/hooks, memoria, sandbox/worktrees, SDK, IDE/desktop/web/chat, paridad de settings completa y pruebas de paridad contra TS.
-Benchmark/fusión: después de completo, cada quien en su servidor 16 GB.
+## Hecho en Rust (esencial, verificado E2E)
+- CLI, TUI, web/chat, desktop lanzador, ACP IDE, SDK librería+ejemplo
+- Bucle agente streaming+tool-calling+permisos/aprobación, sesiones, memoria
+- Config settings, herramientas, MCP cliente/servidor, permisos, skills/hooks/subagentes
+- Sandbox/worktrees, proveedor OpenAI-compatible http+https rustls, Ollama local
 
-E2E bucle autónomo verificada: instrucción -> read_file (permisos) -> resultado -> respuesta ZORRO_RUST_42. Fallo inicial: tool-call textual no parseada por espacios en JSON; corregido.
+## Falta exacto para 10/10 paridad completa
+1. Paridad settings completa (todas las claves del esquema TS y validación)
+2. Tool-calling nativo estructurado en todos los proveedores (hoy textual+Ollama)
+3. Auth interactiva OAuth/cuenta Qwen y proveedores Anthropic/Gemini nativos
+4. TUI completa (editor, diffs, temas, atajos) y desktop nativo empaquetado
+5. IDE: extensiones VS Code/Zed/JetBrains completas sobre ACP
+6. MCP: transporte HTTP/SSE, OAuth MCP, prompts/resources completos
+7. Sandbox por namespaces/contenedor y políticas de red
+8. Subagentes paralelos, Agent Teams/Arena, workflows dinámicos
+9. Memoria automática, compresión de contexto y sesiones con branching
+10. Pruebas de paridad automatizadas contra TS y benchmark/fusión final
 
-E2E escritura/shell multiturno verificada: write_file con aprobación -> run_shell cat con aprobación -> LOBO_RUST_7. Fallo previo: dos tool-calls textuales; corregido text_tool_calls.
-
-Persistencia/memoria E2E: dos invocaciones misma sesión + memoria .qwen/memory.md -> PUMA_RUST_3, TIGRE_RUST_9.
-
-Skills/hooks/subagentes E2E: --skills lista, --subagent read_file -> ZORRO_RUST_42, hook pre-read_file.
-
-Sandbox/worktrees E2E: SANDBOX_OK, worktree arena1 creado/listado/eliminado.
-
-SDK E2E: examples/sdk.rs Agent::run -> SDK_RUST_OK.
-
-Web/chat E2E curl: /health ok, / pagina, POST /api/chat -> WEB_RUST_OK. Faltan IDE/desktop y TLS remoto (interfaz pendiente).
-
-Proveedor OpenAI-compatible integrado al bucle E2E local -> ZORRO_RUST_42; settings temperature/context.fileName. IDE/desktop/TLS faltantes.
-
-IDE ACP E2E -> ACP_RUST_OK. TLS: interfaz TlsTransport documentada, sin enviar secretos sin TLS. Desktop/paridad completa faltantes.
-
-TLS real rustls 0.21 (Apache-2.0/ISC/MIT) + webpki-roots (MPL-2.0) E2E https://example.com. Desktop/paridad faltantes.
-
-Proveedor HTTPS conectado al bucle vía rustls; E2E https sin clave (example.com, sin SSE) + regresión local PROV_OK. Desktop/paridad faltantes.
+Reglas: solo Rust por defecto, pesos intactos, benchmark tras completo en servidores 16 GB.

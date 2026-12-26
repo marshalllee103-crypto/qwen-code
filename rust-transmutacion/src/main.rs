@@ -1,4 +1,5 @@
 mod config;
+mod desktop;
 mod session;
 mod tools;
 mod mcp;
@@ -31,6 +32,7 @@ if args[0] == "--memory" { if args.len() > 1 { let _ = memory::remember(&args[1.
 if args[0] == "--provider" { println!("{}", provider::Provider::load().redacted_json()); return; }
 if args[0] == "--acp" { acp::serve(); return; }
 if args[0] == "--agent" { if let Err(e) = agent::run(&args[1..].join(" ")) { eprintln!("{}", e); } return; }
+if args[0] == "--desktop" { let port = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(4170); if let Err(e) = desktop::run(port) { eprintln!("{}", e); } return; }
 if args[0] == "--serve" { let port = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(4170); if let Err(e) = web::serve(port) { eprintln!("{}", e); } return; }
 if args[0] == "--tui" { tui::run(); return; }
 if args[0] == "--permission" { let mode = permissions::Mode::parse(&std::env::var("QWEN_APPROVAL_MODE").unwrap_or_else(|_| config::Settings::load().approval_mode.unwrap_or_default())); println!("{:?}", permissions::check(&mode, &permissions::load_rules(), args.get(1).map(|s| s.as_str()).unwrap_or(""), &args[2..].join(" "))); return; }

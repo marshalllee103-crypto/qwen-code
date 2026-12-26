@@ -1,0 +1,5 @@
+use std::process::Command;
+pub fn url(port: u16) -> String { format!("http://127.0.0.1:{}", port) }
+pub fn open_browser(url: &str) -> bool { if std::env::var("QWEN_DESKTOP_NO_OPEN").is_ok() { return false; } let (cmd, arg) = if cfg!(target_os = "macos") { ("open", url) } else if cfg!(target_os = "windows") { ("cmd", url) } else { ("xdg-open", url) }; if cfg!(target_os = "windows") { Command::new(cmd).args(["/C", "start", "", arg]).spawn().is_ok() } else { Command::new(cmd).arg(arg).spawn().is_ok() } }
+pub fn run(port: u16) -> Result<(), String> { let u = url(port); println!("Qwen Code Rust desktop: {}", u); std::thread::spawn(move || { let _ = crate::web::serve(port); }); std::thread::sleep(std::time::Duration::from_millis(300)); println!("navegador abierto: {}", open_browser(&u)); println!("Ctrl+C para detener"); loop { std::thread::sleep(std::time::Duration::from_secs(3600)); } }
+#[cfg(test)] mod tests { #[test] fn url_local() { assert_eq!(super::url(4170), "http://127.0.0.1:4170"); } }

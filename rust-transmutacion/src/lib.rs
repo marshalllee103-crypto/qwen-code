@@ -2,6 +2,7 @@
 pub mod agent;
 pub mod acp;
 pub mod config;
+pub mod desktop;
 pub mod extensions;
 pub mod mcp;
 pub mod memory;
