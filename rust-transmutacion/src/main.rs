@@ -8,6 +8,7 @@ mod agent;
 mod provider;
 mod memory;
 mod extensions;
+mod sandbox;
 use std::env;
 use std::io::{Read, Write};
 use std::net::TcpStream;
@@ -20,6 +21,7 @@ if args[0] == "--sessions" { for id in session::list_sessions() { println!("{}",
 if args[0] == "--tool" { let root = std::path::Path::new("."); let r = match args.get(1).map(|s| s.as_str()) { Some("read") => tools::read_file(root, args.get(2).map(|s| s.as_str()).unwrap_or(".")), Some("ls") => tools::list_dir(root, args.get(2).map(|s| s.as_str()).unwrap_or(".")).map(|v| v.join("
 ")), Some("grep") => tools::grep(root, ".", args.get(2).map(|s| s.as_str()).unwrap_or("")).map(|v| v.join("
 ")), Some("shell") => tools::run_shell(root, &args[2..].join(" ")), _ => Err("uso: --tool read|ls|grep|shell ...".into()) }; match r { Ok(s) => println!("{}", s), Err(e) => eprintln!("{}", e) } return; }
+if args[0] == "--worktree" { let r = match args.get(1).map(|s| s.as_str()) { Some("add") => sandbox::worktree_add(args.get(2).map(|s| s.as_str()).unwrap_or("")), Some("remove") => sandbox::worktree_remove(args.get(2).map(|s| s.as_str()).unwrap_or("")), _ => sandbox::worktree_list() }; match r { Ok(s) => println!("{}", s), Err(e) => eprintln!("{}", e) } return; } if args[0] == "--sandbox" { match sandbox::sandbox_run(&args[1..].join(" "), 30) { Ok(s) => println!("{}", s), Err(e) => eprintln!("{}", e) } return; }
 if args[0] == "--skills" { for s in extensions::list_skills() { println!("{}: {}", s.name, s.description); } return; } if args[0] == "--subagent" { if let Err(e) = extensions::subagent(&args[1..].join(" ")) { eprintln!("{}", e); } return; }
 if args[0] == "--memory" { if args.len() > 1 { let _ = memory::remember(&args[1..].join(" ")); } println!("{}", memory::load()); return; }
 if args[0] == "--provider" { println!("{}", provider::Provider::load().redacted_json()); return; }
