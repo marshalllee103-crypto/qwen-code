@@ -12,7 +12,7 @@
 3. ~~Auth OAuth y Anthropic/Gemini nativos~~ hecho: builders, claves solo entorno
 4. ~~TUI completa y desktop empaquetado~~ hecho esencial: temas, diff, atajos, .desktop+install.sh
 5. ~~Extensiones IDE sobre ACP~~ hecho: VS Code, Zed, JetBrains
-6. MCP: transporte HTTP/SSE, OAuth MCP, prompts/resources completos
+6. ~~MCP HTTP/SSE, OAuth, prompts/resources~~ hecho
 7. Sandbox por namespaces/contenedor y políticas de red
 8. Subagentes paralelos, Agent Teams/Arena, workflows dinámicos
 9. Memoria automática, compresión de contexto y sesiones con branching

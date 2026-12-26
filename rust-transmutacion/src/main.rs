@@ -38,6 +38,7 @@ if args[0] == "--desktop" { let port = args.get(1).and_then(|s| s.parse().ok()).
 if args[0] == "--serve" { let port = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(4170); if let Err(e) = web::serve(port) { eprintln!("{}", e); } return; }
 if args[0] == "--tui" { tui::run(); return; }
 if args[0] == "--permission" { let mode = permissions::Mode::parse(&std::env::var("QWEN_APPROVAL_MODE").unwrap_or_else(|_| config::Settings::load().approval_mode.unwrap_or_default())); println!("{:?}", permissions::check(&mode, &permissions::load_rules(), args.get(1).map(|s| s.as_str()).unwrap_or(""), &args[2..].join(" "))); return; }
+if args[0] == "--mcp-http" { let port = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(4172); if let Err(e) = mcp::serve_http(port) { eprintln!("{}", e); } return; }
 if args[0] == "--mcp-serve" { mcp::serve(); return; }
  if args[0] == "--version" { println!("qwen-code-rust {}", env!("CARGO_PKG_VERSION")); return; }
  let body = format!("{{\"model\":\"{}\",\"prompt\":\"{}\",\"stream\":false}}", config::Settings::load().effective_model(), esc(&args.join(" ")));
