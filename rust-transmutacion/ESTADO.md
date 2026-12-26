@@ -13,3 +13,5 @@ Persistencia/memoria E2E: dos invocaciones misma sesión + memoria .qwen/memory.
 Skills/hooks/subagentes E2E: --skills lista, --subagent read_file -> ZORRO_RUST_42, hook pre-read_file.
 
 Sandbox/worktrees E2E: SANDBOX_OK, worktree arena1 creado/listado/eliminado.
+
+SDK E2E: examples/sdk.rs Agent::run -> SDK_RUST_OK.
