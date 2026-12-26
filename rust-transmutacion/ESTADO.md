@@ -15,3 +15,5 @@ Skills/hooks/subagentes E2E: --skills lista, --subagent read_file -> ZORRO_RUST_
 Sandbox/worktrees E2E: SANDBOX_OK, worktree arena1 creado/listado/eliminado.
 
 SDK E2E: examples/sdk.rs Agent::run -> SDK_RUST_OK.
+
+Web/chat E2E curl: /health ok, / pagina, POST /api/chat -> WEB_RUST_OK. Faltan IDE/desktop y TLS remoto (interfaz pendiente).
